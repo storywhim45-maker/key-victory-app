@@ -616,10 +616,50 @@
     /* Hero Brutalist Stat Row */
     .hero-stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 14px;
       padding-top: 20px;
       border-top: 1px solid var(--white-12);
+    }
+    @media (min-width: 640px) {
+      .hero-stats { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    }
+    .legal-age-bar {
+      margin-top: 26px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 214, 0, 0.24);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+    }
+    .legal-age-badge {
+      flex: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      background: rgba(229, 9, 20, 0.16);
+      border: 2px solid var(--red);
+      box-shadow: 0 0 14px rgba(229, 9, 20, 0.28);
+    }
+    .legal-age-copy {
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--white-75);
+    }
+    .legal-age-copy strong {
+      color: var(--yellow);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
 
     .h-stat-val {
@@ -1710,7 +1750,7 @@
           </h1>
 
           <p class="hero-desc">
-            Step into high-intensity Solo, Duo, and Squad Free Fire tournaments. Instant Room ID push alerts, strict anti-cheat moderation, and a full-HD 42 MB Native Android app engineered for zero-lag 4G play.
+            Step into high-intensity Solo, Duo, and Squad Free Fire tournaments. Instant Room ID push alerts, strict anti-cheat moderation, and a full-HD 42 MB Native Android app engineered for zero-lag mobile play on every network.
           </p>
 
           <!-- Auto Referral Code Bar -->
@@ -1737,16 +1777,20 @@
 
           <div class="hero-stats">
             <div>
-              <div class="h-stat-val"><span data-count="42" data-dec="0">42</span> MB</div>
-              <div class="h-stat-lbl">HD Native APK</div>
+              <div class="h-stat-val"><span data-count="150" data-dec="0" data-dur="720">0</span>K+</div>
+              <div class="h-stat-lbl">Active Downloads</div>
             </div>
             <div>
-              <div class="h-stat-val"><span data-count="8" data-dec="0">8</span>+</div>
-              <div class="h-stat-lbl">Esports Formats</div>
+              <div class="h-stat-val"><span data-count="20" data-dec="0" data-dur="680">0</span>K+</div>
+              <div class="h-stat-lbl">Tournaments</div>
             </div>
             <div>
-              <div class="h-stat-val">&lt; <span data-count="5" data-dec="0">5</span>s</div>
-              <div class="h-stat-lbl">Slot Lock-In</div>
+              <div class="h-stat-val">&#8377;<span data-count="2.5" data-dec="1" data-dur="760">0.0</span>L+</div>
+              <div class="h-stat-lbl">Prize Distributed</div>
+            </div>
+            <div>
+              <div class="h-stat-val"><span data-count="24" data-dec="0" data-dur="600">0</span>+</div>
+              <div class="h-stat-lbl">Daily Matches</div>
             </div>
           </div>
         </div>
@@ -1768,7 +1812,7 @@
     <section class="section reveal" id="showcase">
       <div class="container">
         <div class="eyebrow">App Interface</div>
-        <h2 class="sec-title">SLEEK. <span class="red">LETHAL.</span> <span class="yellow">BUILT FOR 4G.</span></h2>
+        <h2 class="sec-title">SLEEK. <span class="red">LETHAL.</span> <span class="yellow">BUILT FOR SPEED.</span></h2>
         <p class="sec-sub">Tap the arrows or feature cards below to preview how KEY VICTORY runs inside your phone.</p>
 
         <div class="showcase-wrap">
@@ -2018,7 +2062,7 @@
           <div class="arena-banner-overlay">
             <div>
               <div style="font-size:0.74rem;font-weight:800;letter-spacing:0.14em;color:#FFD600;text-transform:uppercase;">Official Native Android App • 42 MB</div>
-              <div class="font-mega" style="font-size:clamp(1.8rem,4.5vw,2.8rem);line-height:1;">BUILT FOR LOW-PING 4G SPEED</div>
+              <div class="font-mega" style="font-size:clamp(1.8rem,4.5vw,2.8rem);line-height:1;">BUILT FOR ULTRA-LOW PING</div>
             </div>
             <a class="btn-lethal apk-link" style="padding:12px 20px;font-size:0.82rem;" href="https://github.com/storywhim45-maker/key-victory-app/raw/main/KEY%20VICTORY.apk">
               <span>Download APK</span>
@@ -2187,8 +2231,15 @@
         </div>
       </div>
 
+      <div class="legal-age-bar" role="note" aria-label="18+ Age Eligibility Notice">
+        <div class="legal-age-badge">18+</div>
+        <div class="legal-age-copy">
+          <strong>Must Be 18+ To Participate:</strong> Entry and registration on KEY VICTORY are strictly restricted to players aged 18 years and older. Skill-based competitive gaming platform; void where prohibited by applicable local laws. Please play responsibly.
+        </div>
+      </div>
+
       <div class="footer-bottom">
-        &copy; 2026 KEY VICTORY Esports Arena. Independent community esports platform; not affiliated with or endorsed by Garena. Play responsibly.
+        &copy; 2026 KEY VICTORY Esports Arena. Independent community esports platform; not affiliated with or endorsed by Garena. Strict 18+ fair-play policy.
       </div>
     </div>
   </footer>
@@ -2427,18 +2478,37 @@
         document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in-view'); });
       }
 
-      /* 9. Count-Up Animation on Hero Stats */
-      document.querySelectorAll('[data-count]').forEach(function (el) {
+      /* 9. High-Speed Millisecond Count-Up Animation (0 -> Target) */
+      function runCounter(el) {
+        if (el.dataset.counted === '1') return;
+        el.dataset.counted = '1';
         const target = parseFloat(el.getAttribute('data-count'));
         const dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+        const dur = parseInt(el.getAttribute('data-dur') || '680', 10);
         const start = performance.now();
         function tick(now) {
-          const p = Math.min(1, (now - start) / 950);
-          el.textContent = (target * (1 - Math.pow(1 - p, 3))).toFixed(dec);
+          const p = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - p, 4);
+          el.textContent = (target * eased).toFixed(dec);
           if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = target.toFixed(dec);
         }
         requestAnimationFrame(tick);
-      });
+      }
+      const statEls = document.querySelectorAll('[data-count]');
+      if ('IntersectionObserver' in window) {
+        const cObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              runCounter(entry.target);
+              cObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.2 });
+        statEls.forEach(function (el) { cObs.observe(el); });
+      } else {
+        statEls.forEach(runCounter);
+      }
 
       /* 10. Glowing Red & Yellow Ember Sparks Canvas */
       const canvas = document.getElementById('fx-canvas');
