@@ -1972,6 +1972,110 @@
       }
     }
 
+  
+    /* ==================== V4 PRO ESPORTS MICRO-MOTION (PURE CSS, ZERO-LAG MOBILE) ==================== */
+    /* 1. Hero "SURVIVES." Subtle Neon Flicker + Micro-Glitch */
+    .hero-heading .hl-red {
+      display: inline-block;
+      animation: kvNeonFlicker 4.8s infinite;
+    }
+    @keyframes kvNeonFlicker {
+      0%, 19%, 21%, 23%, 62%, 64%, 100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        text-shadow: 0 0 26px var(--red-glow), 0 0 46px rgba(255, 30, 45, 0.35);
+      }
+      20% {
+        opacity: 0.78;
+        transform: translate3d(-1.5px, 0, 0);
+        text-shadow: 2px 0 0 rgba(255, 214, 0, 0.8), -2px 0 0 rgba(255, 30, 45, 0.9);
+      }
+      22% {
+        opacity: 0.96;
+        transform: translate3d(1.5px, 0, 0);
+        text-shadow: -2px 0 0 rgba(255, 255, 255, 0.7), 2px 0 18px var(--red-glow);
+      }
+      63% {
+        opacity: 0.72;
+        transform: translate3d(0, 0, 0);
+        text-shadow: 0 0 8px var(--red-glow);
+      }
+    }
+
+    /* 3. Mode Cards Hover / Tap Glow Border + Subtle 3D Tilt */
+    .mode-card {
+      transform-style: preserve-3d;
+    }
+    .mode-card:hover,
+    .mode-card:active {
+      transform: translateY(-6px) perspective(800px) rotateX(2deg) rotateY(-1.5deg) !important;
+      border-color: rgba(255, 214, 0, 0.65) !important;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.68), 0 0 26px rgba(255, 30, 45, 0.28), 0 0 14px rgba(255, 214, 0, 0.16) !important;
+    }
+
+    /* 4. Live Stream Pulsing Red Dot on Mode Status Badges (LIVE REGISTRATION / HIGH DEMAND) */
+    .mode-foot > span:first-child {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--white-75) !important;
+      letter-spacing: 0.06em;
+    }
+    .mode-foot > span:first-child::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #FF1E2D;
+      box-shadow: 0 0 0 0 rgba(255, 30, 45, 0.75);
+      animation: kvLiveDotPulse 1.6s ease-out infinite;
+      flex: none;
+    }
+    @keyframes kvLiveDotPulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 30, 45, 0.78); }
+      70% { transform: scale(1.1); box-shadow: 0 0 0 7px rgba(255, 30, 45, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 30, 45, 0); }
+    }
+
+    /* 5. Main Download APK CTA Subtle Breathing Glow Pulse */
+    .btn-lethal {
+      animation: kvCtaBreath 3.2s ease-in-out infinite;
+    }
+    @keyframes kvCtaBreath {
+      0%, 100% {
+        box-shadow: 0 0 28px rgba(255, 30, 45, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      }
+      50% {
+        box-shadow: 0 0 42px rgba(255, 30, 45, 0.82), 0 0 18px rgba(255, 214, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      }
+    }
+
+    /* 6. Rules Section (01-04) Big Numbers Scroll Fade-In */
+    .reveal .rule-big-num {
+      opacity: 0;
+      transform: translateY(16px) scale(0.9);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.in-view .rule-box:nth-child(1) .rule-big-num { opacity: 1; transform: translateY(0) scale(1); transition-delay: 120ms; }
+    .reveal.in-view .rule-box:nth-child(2) .rule-big-num { opacity: 1; transform: translateY(0) scale(1); transition-delay: 220ms; }
+    .reveal.in-view .rule-box:nth-child(3) .rule-big-num { opacity: 1; transform: translateY(0) scale(1); transition-delay: 320ms; }
+    .reveal.in-view .rule-box:nth-child(4) .rule-big-num { opacity: 1; transform: translateY(0) scale(1); transition-delay: 420ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-heading .hl-red,
+      .mode-foot > span:first-child::before,
+      .btn-lethal,
+      .kv-eclipse-ring,
+      .kv-eclipse-ring::before,
+      .kv-eclipse-ring::after,
+      .kv-mega-line .kv-ch {
+        animation: none !important;
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -2806,7 +2910,7 @@
               cObs.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.2 });
+        }, { threshold: 0.35 });
         statEls.forEach(function (el) { cObs.observe(el); });
       } else {
         statEls.forEach(runCounter);
